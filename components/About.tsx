@@ -26,13 +26,13 @@ const About: React.FC = () => {
 							with experience in web applications and apps.
 							<br /> <br /> Currently I work as a software engineer at{' '}
 							<Link
-								href="https://midjourney.com/explore"
+								href="https://hone.com/"
 								passHref
 								target="_blank"
 								rel="noopener noreferrer"
-								className="cursor-pointer font-medium transition-all hover:text-[#f2330d]"
+								className="cursor-pointer font-medium transition-all hover:text-[#3bd966]"
 							>
-								@Midjourney
+								@Hone
 							</Link>
 							, and also a scout for{' '}
 							<Link
