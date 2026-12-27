@@ -1,6 +1,6 @@
-export type CellValue = number | null
+type CellValue = number | null
 
-export interface CellState {
+interface CellState {
 	value: CellValue
 	isGiven: boolean
 	hasConflict: boolean

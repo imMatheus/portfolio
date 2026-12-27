@@ -16,9 +16,8 @@ export const SpideySense: React.FC = () => {
 				<br />
 				<br />
 				An npm package that lets you vibe code directly from your website. Add the Vite or Next.js plugin, click any
-				element in your local React app, type what you want changed and Claude or Codex edits the source files on
-				disk. Multiple jobs run in parallel, each element keeping a colored outline and status badge while its agent
-				works.
+				element in your local React app, type what you want changed and Claude or Codex edits the source files on disk.
+				Multiple jobs run in parallel, each element keeping a colored outline and status badge while its agent works.
 			</ProjectDescription>
 			<LinkWrapper>
 				<Link href="https://x.com/whosmatu/status/2052794347209589216" Icon={Twitter} text="My tweet" />
@@ -29,5 +28,3 @@ export const SpideySense: React.FC = () => {
 		</div>
 	)
 }
-
-export default SpideySense

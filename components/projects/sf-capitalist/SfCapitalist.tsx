@@ -17,8 +17,8 @@ export const SfCapitalist: React.FC = () => {
 				<br />
 				An AdVenture Capitalist style idle game about the San Francisco tech scene. You start out mining bitcoin and
 				work your way up to funding YC batches, racking H100 clusters and shipping AGI. The full game has three worlds
-				(Silicon Valley, China and Europe), managers, upgrades, unlocks, achievements and prestige investors. Below is
-				a stripped down but fully playable demo of the Silicon Valley world.
+				(Silicon Valley, China and Europe), managers, upgrades, unlocks, achievements and prestige investors. Below is a
+				stripped down but fully playable demo of the Silicon Valley world.
 			</ProjectDescription>
 			<LinkWrapper>
 				<Link href="https://sf-capitalist.vercel.app" Icon={ExternalLink} text="Play the full game" />
@@ -28,5 +28,3 @@ export const SfCapitalist: React.FC = () => {
 		</div>
 	)
 }
-
-export default SfCapitalist

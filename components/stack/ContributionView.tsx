@@ -1,6 +1,6 @@
 import React from 'react'
 import ContributionSquare from './ContributionSquare'
-import { Title } from '.'
+import { Title } from './Title'
 
 interface ContributionViewProps {
 	contributionsCollection: any

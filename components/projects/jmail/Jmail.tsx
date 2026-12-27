@@ -11,12 +11,13 @@ import { JmailApp } from './JmailApp'
 import { JeffTubeApp } from './JeffTubeApp'
 import { JCalApp } from './JCalApp'
 
+const items = ['jmail', 'jefftube', 'jcal'] as const
+
 export const Jmail: React.FC = () => {
 	const [open, setOpen] = useState<'jmail' | 'jefftube' | 'jcal'>('jmail')
 	const [indicator, setIndicator] = useState({ left: 0, width: 0 })
 	const buttonsRef = useRef<(HTMLButtonElement | null)[]>([])
 
-	const items = ['jmail', 'jefftube', 'jcal'] as const
 	const icons: Record<(typeof items)[number], string> = {
 		jmail: '/jmail.png',
 		jefftube: '/jefftube.png',

@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Spinner } from './Spinner'
@@ -37,10 +36,9 @@ const buttonVariants = cva(
 	}
 )
 
-export interface ButtonProps
+interface ButtonProps
 	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'prefix'>,
 		VariantProps<typeof buttonVariants> {
-	asChild?: boolean
 	shape?: 'square' | 'circle' | 'rounded'
 	svgOnly?: boolean
 	prefix?: React.ReactNode
@@ -51,26 +49,11 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 	(
-		{
-			className,
-			variant,
-			size,
-			asChild = false,
-			shape,
-			svgOnly,
-			prefix,
-			suffix,
-			shadow,
-			loading,
-			children,
-			disabled,
-			...props
-		},
+		{ className, variant, size, shape, svgOnly, prefix, suffix, shadow, loading, children, disabled, ...props },
 		ref
 	) => {
-		const Comp = asChild ? Slot : 'button'
 		return (
-			<Comp
+			<button
 				className={cn(
 					buttonVariants({ variant, size, className }),
 					(shape === 'rounded' || shape === 'circle') && 'rounded-full',
@@ -84,10 +67,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 				{loading ? <Spinner size={size === 'large' ? 24 : 16} /> : prefix}
 				<span className="text-ellipsis px-1.5">{children}</span>
 				{loading ? null : suffix}
-			</Comp>
+			</button>
 		)
 	}
 )
 Button.displayName = 'Button'
 
-export { Button, buttonVariants }
+export { Button }

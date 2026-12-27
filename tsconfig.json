@@ -15,10 +15,7 @@
 		"jsx": "preserve",
 		"baseUrl": ".",
 		"paths": {
-			"@/api/*": ["pages/api/*"],
-			"@/components/*": ["components/*"],
-			"@/constants/*": ["constants/*"],
-			"styles/*": ["styles/*"]
+			"@/components/*": ["components/*"]
 		},
 		"incremental": true
 	},

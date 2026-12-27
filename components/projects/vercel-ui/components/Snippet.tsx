@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'lib/utils'
-import { Check, Copy } from 'react-feather'
+import { Copy } from 'react-feather'
 
 const snippetVariants = cva('max-w-full relative rounded-md border py-2.5 pl-3 pr-12', {
 	variants: {

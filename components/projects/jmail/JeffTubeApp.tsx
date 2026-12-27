@@ -103,7 +103,7 @@ export const JeffTubeApp: React.FC<{ onNavigate?: (app: 'jmail' | 'jefftube' | '
 				<div className="flex-1 overflow-y-auto overflow-x-hidden">
 					{/* Banner */}
 					<Image
-						src="/jefftube-banner.png"
+						src="/jefftube-banner.webp"
 						width={600}
 						height={120}
 						alt="Banner"
@@ -169,7 +169,7 @@ export const JeffTubeApp: React.FC<{ onNavigate?: (app: 'jmail' | 'jefftube' | '
 							<div key={i} className="flex flex-col">
 								<div className="relative aspect-video w-full overflow-hidden rounded-lg">
 									<Image
-										src="/jefftube-empty.png"
+										src="/jefftube-empty.webp"
 										width={200}
 										height={112}
 										alt=""

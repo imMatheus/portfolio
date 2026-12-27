@@ -1,5 +1,5 @@
-import React, { PropsWithChildren } from 'react'
-import { Gauge } from './components/Guage'
+import React from 'react'
+import { Gauge } from './components/Gauge'
 import { Badge } from './components/Badge'
 import { Button } from './components/Button'
 import { Snippet } from './components/Snippet'

@@ -6,25 +6,6 @@ import { MoreHorizontal } from 'react-feather'
 import Link from 'next/link'
 import Image from 'next/image'
 
-interface MarkedProps {
-	href: string
-	children: React.ReactNode
-}
-
-const Marked: React.FC<MarkedProps> = ({ href, children }) => {
-	return (
-		<Link
-			href={href}
-			passHref
-			className="inline-block text-twitter-blue hover:underline"
-			target="_blank"
-			rel="noopener"
-		>
-			{children}
-		</Link>
-	)
-}
-
 export const Lovable: React.FC = ({}) => {
 	return (
 		<div className="font-inter text-[#f4f4f5]">

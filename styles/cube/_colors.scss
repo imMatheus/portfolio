@@ -1,0 +1,41 @@
+@use 'sass:list';
+
+// Every face of the cube reads its color from these
+$colors: (
+	'z-front': (
+		'front',
+		#fdf0d5
+	),
+	'z-back': (
+		'back',
+		#3a86ff
+	),
+	'x-left': (
+		'left',
+		#8338ec
+	),
+	'x-right': (
+		'right',
+		#ff006e
+	),
+	'y-top': (
+		'top',
+		#ffbe0b
+	),
+	'y-bottom': (
+		'bottom',
+		#fb5607
+	)
+);
+
+.cube-container {
+	@each $class, $side in $colors {
+		$name: list.nth($side, 1);
+		$color: list.nth($side, 2);
+
+		--default-#{$name}-color: #{$color};
+		.#{$class} {
+			--#{$name}-color: #{$color};
+		}
+	}
+}

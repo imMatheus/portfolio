@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import classNames from 'classnames'
+import { cn } from 'lib/utils'
 
 interface DemoCodeProps {}
 
@@ -107,14 +107,14 @@ const DemoCode: React.FC<DemoCodeProps> = ({}) => {
 											setSelectedIndex(i)
 										}}
 										key={i}
-										className={classNames(
+										className={cn(
 											'relative cursor-pointer rounded-md bg-neutral-200 px-3 py-1 text-xs 2xl:text-sm',
 											selectedIndex !== i && 'opacity-70'
 										)}
 									>
 										Test case {i + 1}
 										<div
-											className={classNames(
+											className={cn(
 												'absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full',
 												testCase.correct ? 'bg-green-600' : 'bg-red-600'
 											)}
