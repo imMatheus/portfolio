@@ -36,7 +36,7 @@ const badgeVariants = cva('inline-flex items-center justify-center rounded-full 
 	}
 })
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {
+interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {
 	icon?: React.ReactNode
 }
 
@@ -50,4 +50,4 @@ function Badge({ className, variant, size, icon, children, ...props }: BadgeProp
 	)
 }
 
-export { Badge, badgeVariants }
+export { Badge }

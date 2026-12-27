@@ -18,7 +18,7 @@ import {
 	getQuickBuyOption,
 	getRevenue,
 	getTotalCashPerSecond,
-	milestones,
+	milestones
 } from './data'
 import styles from './Game.module.scss'
 
@@ -153,7 +153,7 @@ const BusinessRow: React.FC<BusinessRowProps> = ({ business, buyMode, state, onB
 				<button type="button" className={styles.unlockButton} disabled={!canUnlock} onClick={() => onBuy(business.id)}>
 					<span className={styles.unlockIcon}>
 						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img alt="" draggable={false} src={getBusinessImage(business.id)} />
+						<img alt="" draggable={false} loading="lazy" src={getBusinessImage(business.id)} />
 					</span>
 					<span className={styles.unlockCopy}>
 						<strong>{business.name}</strong>
@@ -196,9 +196,12 @@ const BusinessRow: React.FC<BusinessRowProps> = ({ business, buyMode, state, onB
 					onClick={() => canStart && onStart(business.id)}
 				>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img alt="" draggable={false} src={getBusinessImage(business.id)} />
+					<img alt="" draggable={false} loading="lazy" src={getBusinessImage(business.id)} />
 				</button>
-				<div className={styles.ownedCount} style={{ '--owned-progress': `${ownedProgressPercent}%` } as React.CSSProperties}>
+				<div
+					className={styles.ownedCount}
+					style={{ '--owned-progress': `${ownedProgressPercent}%` } as React.CSSProperties}
+				>
 					<span>{businessState.owned}</span>
 				</div>
 			</div>
@@ -299,7 +302,7 @@ const Game: React.FC = () => {
 			key: toastKeyRef.current,
 			title: `${milestone.kind === 'speed' ? 'Speed' : 'Profit'} x${milestone.multiplier}`,
 			detail: business.name,
-			image: getBusinessImage(businessId),
+			image: getBusinessImage(businessId)
 		})
 	}, [])
 
@@ -329,8 +332,8 @@ const Game: React.FC = () => {
 					cash: current.cash - cost,
 					businesses: {
 						...current.businesses,
-						[businessId]: { ...current.businesses[businessId], owned: owned + quantity },
-					},
+						[businessId]: { ...current.businesses[businessId], owned: owned + quantity }
+					}
 				}
 
 				showMilestoneToast(current, next, businessId)
@@ -351,8 +354,8 @@ const Game: React.FC = () => {
 				...current,
 				businesses: {
 					...current.businesses,
-					[businessId]: { ...businessState, progress: 0, running: true },
-				},
+					[businessId]: { ...businessState, progress: 0, running: true }
+				}
 			}
 		})
 	}, [])
@@ -367,14 +370,14 @@ const Game: React.FC = () => {
 				return {
 					...current,
 					cash: current.cash - option.cost,
-					managers: { ...current.managers, [option.id]: true },
+					managers: { ...current.managers, [option.id]: true }
 				}
 			}
 
 			return {
 				...current,
 				cash: current.cash - option.cost,
-				upgrades: [...current.upgrades, option.id],
+				upgrades: [...current.upgrades, option.id]
 			}
 		})
 	}, [])
@@ -397,7 +400,7 @@ const Game: React.FC = () => {
 			<header className={styles.cashRibbon}>
 				<div className={styles.portrait}>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img alt="" draggable={false} src="/sf-capitalist/jensen-huang.png" />
+					<img alt="" draggable={false} loading="lazy" src="/sf-capitalist/jensen-huang.webp" />
 				</div>
 				<div className={styles.cashInfo}>
 					<div className={styles.cashHeadline}>

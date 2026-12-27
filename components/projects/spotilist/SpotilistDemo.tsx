@@ -38,12 +38,6 @@ function timeAgo(dateStr: string) {
 	return `${days}d ago`
 }
 
-function formatMs(ms: number) {
-	const minutes = Math.floor(ms / 60000)
-	const seconds = Math.floor((ms % 60000) / 1000)
-	return `${minutes}:${seconds.toString().padStart(2, '0')}`
-}
-
 function Skeleton({ className }: { className?: string }) {
 	return <div className={`animate-pulse rounded bg-white/10 ${className || ''}`} />
 }

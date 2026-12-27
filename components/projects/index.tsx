@@ -1,8 +1,9 @@
-import React, { PropsWithChildren } from 'react'
+import React from 'react'
 import LucioCode from './luciocode/LucioCode'
 
 import Spacer from '../Spacer'
-import Cube from './rubics-cube'
+import { ProjectWrapper } from './ProjectWrapper'
+import Cube from './rubiks-cube'
 import Dema from './dema'
 import VercelUi from './vercel-ui/VercelUi'
 import { Acasting } from './acasting/Acasting'
@@ -14,7 +15,7 @@ import { SpideySense } from './spidey-sense/SpideySense'
 import { Midjourney } from './midjourney/Midjourney'
 import { Jmail } from './jmail/Jmail'
 import { Spotilist } from './spotilist/Spotilist'
-import { Sudoku } from './sudoku/Sudoko'
+import { Sudoku } from './sudoku/Sudoku'
 import { Daij } from './daij/Daij'
 import { Hone } from './hone/Hone'
 import {
@@ -36,10 +37,6 @@ import {
 	BlackApple,
 	AppleWhite
 } from 'lib/spacers/index'
-
-export const ProjectWrapper: React.FC<PropsWithChildren> = ({ children }) => {
-	return <div className="mx-auto w-screen max-w-7xl overflow-hidden p-4 sm:px-8 sm:py-6">{children}</div>
-}
 
 export const Projects: React.FC = () => {
 	return (

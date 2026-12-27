@@ -1,5 +1,5 @@
 import React from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import { cva } from 'class-variance-authority'
 import { cn } from 'lib/utils'
 
 const gaugeVariants = cva('flex justify-center items-center relative', {
@@ -36,8 +36,6 @@ interface GaugeProps {
 
 // TODO fix the 0 value case
 const Gauge: React.FC<GaugeProps> = ({ size = 'medium', value, showValue, colors }) => {
-	const circleSize = 100
-
 	const secondaryColor = colors && 'secondary' in colors ? `hsl(${colors.secondary})` : 'var(--ds-gray-alpha-400)'
 	const primaryColor = colors
 		? 'primary' in colors

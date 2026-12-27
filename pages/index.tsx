@@ -1,74 +1,62 @@
-import type { NextPage } from 'next'
+import type { GetStaticProps, NextPage } from 'next'
 import Head from 'next/head'
 import About from '@/components/About'
-import { GetStaticProps } from 'next'
-import { ApolloClient, InMemoryCache, createHttpLink, gql } from '@apollo/client'
-import { setContext } from '@apollo/client/link/context'
 import Hero from '@/components/Hero'
 import { Projects } from '@/components/projects'
 import Stack from '@/components/stack'
 import Footer from '@/components/Footer'
-// import Contact from '@/components/Contact'
-// import OnTheHorizon from '@/components/OnTheHorizon'
 
 interface Data {
 	pinnedItems: any
 	contributionsCollection: any
 }
 
-export const getStaticProps: GetStaticProps<Data> = async () => {
-	const httpLink = createHttpLink({
-		uri: 'https://api.github.com/graphql'
-	})
-
-	const authLink = setContext((_, { headers }) => {
-		return {
-			headers: {
-				...headers,
-				authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`
-			}
-		}
-	})
-
-	const client = new ApolloClient({
-		link: authLink.concat(httpLink),
-		cache: new InMemoryCache()
-	})
-
-	const { data } = await client.query({
-		query: gql`
-			{
-				user(login: "imMatheus") {
-					pinnedItems(first: 6) {
-						totalCount
-						edges {
-							node {
-								... on Repository {
-									name
-									description
-								}
-							}
-						}
-					}
-					contributionsCollection {
-						contributionCalendar {
-							totalContributions
-							weeks {
-								firstDay
-								contributionDays {
-									date
-									color
-									contributionCount
-									weekday
-									contributionLevel
-								}
-							}
+const GITHUB_QUERY = `
+	{
+		user(login: "imMatheus") {
+			pinnedItems(first: 6) {
+				edges {
+					node {
+						... on Repository {
+							name
+							description
 						}
 					}
 				}
 			}
-		`
+			contributionsCollection {
+				contributionCalendar {
+					totalContributions
+					weeks {
+						contributionDays {
+							date
+							color
+							contributionCount
+							weekday
+						}
+					}
+				}
+			}
+		}
+	}
+`
+
+export const getStaticProps: GetStaticProps<Data> = async () => {
+	const res = await fetch('https://api.github.com/graphql', {
+		method: 'POST',
+		headers: {
+			authorization: `Bearer ${process.env.GITHUB_ACCESS_TOKEN}`,
+			'content-type': 'application/json'
+		},
+		body: JSON.stringify({ query: GITHUB_QUERY })
 	})
+
+	// Throwing keeps the last good page when revalidation fails
+	if (!res.ok) throw new Error(`GitHub API responded with ${res.status}`)
+
+	const { data, errors } = await res.json()
+	if (errors) throw new Error(`GitHub API returned errors: ${JSON.stringify(errors)}`)
+
 	const { user } = data
 
 	const pinnedItems = user.pinnedItems.edges.map(({ node }: any) => node)
@@ -85,7 +73,8 @@ export const getStaticProps: GetStaticProps<Data> = async () => {
 
 const Home: NextPage<Data> = ({ pinnedItems, contributionsCollection }) => {
 	const title = 'Matheus Mendes — Software Engineer'
-	const description = 'Software engineer building polished web products, interactive experiences, and full-stack applications.'
+	const description =
+		'Software engineer building polished web products, interactive experiences, and full-stack applications.'
 	const siteUrl = 'https://www.immatheus.com/'
 	const imageUrl = `${siteUrl}profile.jpeg`
 	const structuredData = {
@@ -133,8 +122,6 @@ const Home: NextPage<Data> = ({ pinnedItems, contributionsCollection }) => {
 			<Stack contributionsCollection={contributionsCollection} />
 
 			<Projects />
-			{/* <Contact /> */}
-			{/* <OnTheHorizon /> */}
 			<Footer />
 		</div>
 	)

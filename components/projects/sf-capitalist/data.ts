@@ -10,7 +10,7 @@ export interface Business {
 	accent: string
 }
 
-export interface Upgrade {
+interface Upgrade {
 	id: string
 	name: string
 	target: string | 'all'
@@ -24,7 +24,7 @@ export interface Milestone {
 	multiplier: number
 }
 
-export interface BusinessState {
+interface BusinessState {
 	owned: number
 	progress: number
 	running: boolean
@@ -51,7 +51,7 @@ export const businesses: Business[] = [
 		baseDuration: 0.6,
 		managerCost: 100,
 		managerName: 'Ada Lovelace Ops',
-		accent: '#f7d94c',
+		accent: '#f7d94c'
 	},
 	{
 		id: 'yc',
@@ -62,7 +62,7 @@ export const businesses: Business[] = [
 		baseDuration: 3,
 		managerCost: 1_500,
 		managerName: 'Ray Tracey',
-		accent: '#63d2ff',
+		accent: '#63d2ff'
 	},
 	{
 		id: 'waymo',
@@ -73,7 +73,7 @@ export const businesses: Business[] = [
 		baseDuration: 6,
 		managerCost: 10_000,
 		managerName: 'Max Tokens',
-		accent: '#9af06f',
+		accent: '#9af06f'
 	},
 	{
 		id: 'stanford-dropout',
@@ -84,7 +84,7 @@ export const businesses: Business[] = [
 		baseDuration: 12,
 		managerCost: 50_000,
 		managerName: 'Grad Descent',
-		accent: '#ff8a5b',
+		accent: '#ff8a5b'
 	},
 	{
 		id: 'h100-gpu-cluster',
@@ -95,7 +95,7 @@ export const businesses: Business[] = [
 		baseDuration: 24,
 		managerCost: 120_000,
 		managerName: 'Holly Aisle',
-		accent: '#ff6f91',
+		accent: '#ff6f91'
 	},
 	{
 		id: 'cursor-tab',
@@ -106,7 +106,7 @@ export const businesses: Business[] = [
 		baseDuration: 96,
 		managerCost: 1_000_000,
 		managerName: 'Hash Gordon',
-		accent: '#c59bff',
+		accent: '#c59bff'
 	},
 	{
 		id: 'polymarket',
@@ -117,7 +117,7 @@ export const businesses: Business[] = [
 		baseDuration: 384,
 		managerCost: 11_111_111,
 		managerName: 'Reg Ion',
-		accent: '#78f5c5',
+		accent: '#78f5c5'
 	},
 	{
 		id: 'chatgpt-3-5',
@@ -128,7 +128,7 @@ export const businesses: Business[] = [
 		baseDuration: 1_536,
 		managerCost: 55_555_555,
 		managerName: 'Carrie Capacity',
-		accent: '#ffcb8a',
+		accent: '#ffcb8a'
 	},
 	{
 		id: 'nvidia',
@@ -139,7 +139,7 @@ export const businesses: Business[] = [
 		baseDuration: 6_144,
 		managerCost: 1_000_000_000,
 		managerName: 'Vector Prime',
-		accent: '#a4e86f',
+		accent: '#a4e86f'
 	},
 	{
 		id: 'agi',
@@ -150,12 +150,12 @@ export const businesses: Business[] = [
 		baseDuration: 36_864,
 		managerCost: 10_000_000_000,
 		managerName: 'Nova Station',
-		accent: '#8ad9ff',
-	},
+		accent: '#8ad9ff'
+	}
 ]
 
 // One profit upgrade per business plus one global one — the "very minimal" set.
-export const upgrades: Upgrade[] = [
+const upgrades: Upgrade[] = [
 	{ id: 'cooling-fan-mod', name: 'Cooling Fan Mod', target: 'bitcoin-miner', cost: 25_000, multiplier: 3 },
 	{ id: 'hn-frontpage', name: 'Hacker News Frontpage', target: 'yc', cost: 50_000, multiplier: 3 },
 	{ id: 'geofence-expansion', name: 'Geofence Expansion', target: 'waymo', cost: 150_000, multiplier: 3 },
@@ -166,7 +166,7 @@ export const upgrades: Upgrade[] = [
 	{ id: 'tokenizer-upgrade', name: 'Tokenizer Upgrade', target: 'chatgpt-3-5', cost: 100_000_000, multiplier: 3 },
 	{ id: 'foundry-allocation', name: 'Foundry Allocation', target: 'nvidia', cost: 500_000_000, multiplier: 3 },
 	{ id: 'inference-optimizer', name: 'Inference Optimizer', target: 'agi', cost: 2_000_000_000, multiplier: 3 },
-	{ id: 'tam', name: 'Total Addressable Market', target: 'all', cost: 10_000_000_000, multiplier: 3 },
+	{ id: 'tam', name: 'Total Addressable Market', target: 'all', cost: 10_000_000_000, multiplier: 3 }
 ]
 
 export const milestones: Milestone[] = [
@@ -175,16 +175,16 @@ export const milestones: Milestone[] = [
 	{ goal: 100, kind: 'speed', multiplier: 2 },
 	{ goal: 200, kind: 'speed', multiplier: 2 },
 	{ goal: 400, kind: 'speed', multiplier: 2 },
-	{ goal: 1_000, kind: 'profit', multiplier: 3 },
+	{ goal: 1_000, kind: 'profit', multiplier: 3 }
 ]
 
-export const getBusinessImage = (id: string) => `/sf-capitalist/${id}.png`
+export const getBusinessImage = (id: string) => `/sf-capitalist/${id}.webp`
 
 export const createInitialState = (): GameState => ({
 	cash: 4,
 	businesses: Object.fromEntries(businesses.map((b) => [b.id, { owned: 0, progress: 0, running: false }])),
 	managers: Object.fromEntries(businesses.map((b) => [b.id, false])),
-	upgrades: [],
+	upgrades: []
 })
 
 const shortScale = [
@@ -199,7 +199,7 @@ const shortScale = [
 	'septillion',
 	'octillion',
 	'nonillion',
-	'decillion',
+	'decillion'
 ]
 
 export const formatCompact = (value: number, fractionDigits = 2): string => {
@@ -224,12 +224,12 @@ export const formatCompact = (value: number, fractionDigits = 2): string => {
 
 export const formatMoney = (value: number) => `$${formatCompact(value)}`
 
-export const getSpeedMultiplier = (state: GameState, businessId: string) =>
+const getSpeedMultiplier = (state: GameState, businessId: string) =>
 	milestones
 		.filter((m) => m.kind === 'speed' && state.businesses[businessId].owned >= m.goal)
 		.reduce((total, m) => total * m.multiplier, 1)
 
-export const getProfitMultiplier = (state: GameState, businessId: string) => {
+const getProfitMultiplier = (state: GameState, businessId: string) => {
 	const milestoneMultiplier = milestones
 		.filter((m) => m.kind === 'profit' && state.businesses[businessId].owned >= m.goal)
 		.reduce((total, m) => total * m.multiplier, 1)
@@ -269,7 +269,7 @@ export const getPurchaseCost = (business: Business, owned: number, quantity: num
 	return firstCost * ((business.costMultiplier ** quantity - 1) / (business.costMultiplier - 1))
 }
 
-export const getMaxAffordableQuantity = (business: Business, owned: number, cash: number) => {
+const getMaxAffordableQuantity = (business: Business, owned: number, cash: number) => {
 	if (cash < getPurchaseCost(business, owned, 1)) return 0
 
 	let low = 1
@@ -333,7 +333,7 @@ export const getQuickBuyOption = (state: GameState): QuickBuyOption | null => {
 			description: `Automates ${business.name}`,
 			cost: business.managerCost,
 			image: getBusinessImage(business.id),
-			badge: 'Mgr',
+			badge: 'Mgr'
 		}))
 	const upgradeOptions: QuickBuyOption[] = upgrades
 		.filter((upgrade) => !state.upgrades.includes(upgrade.id) && state.cash >= upgrade.cost)
@@ -346,8 +346,8 @@ export const getQuickBuyOption = (state: GameState): QuickBuyOption | null => {
 					? `All profits x${upgrade.multiplier}`
 					: `${businesses.find((b) => b.id === upgrade.target)?.name} profits x${upgrade.multiplier}`,
 			cost: upgrade.cost,
-			image: upgrade.target === 'all' ? '/sf-capitalist/currency.png' : getBusinessImage(upgrade.target),
-			badge: `x${upgrade.multiplier}`,
+			image: upgrade.target === 'all' ? '/sf-capitalist/currency.webp' : getBusinessImage(upgrade.target),
+			badge: `x${upgrade.multiplier}`
 		}))
 
 	return [...managerOptions, ...upgradeOptions].sort((a, b) => a.cost - b.cost)[0] ?? null

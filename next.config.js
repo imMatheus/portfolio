@@ -2,7 +2,10 @@
 const nextConfig = {
 	reactStrictMode: true,
 	images: {
-		domains: ['pbs.twimg.com', 'i.scdn.co']
+		remotePatterns: [
+			{ protocol: 'https', hostname: 'pbs.twimg.com' },
+			{ protocol: 'https', hostname: 'i.scdn.co' }
+		]
 	}
 }
 

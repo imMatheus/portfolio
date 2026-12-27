@@ -22,14 +22,38 @@ const MODELS = [
 ]
 
 const SONGS = [
-	{ title: 'Midnight Ink', artist: 'Gemini', src: 'https://cdn.daij.net/gemini/background-music-for-studying-late-at-night.mp3' },
-	{ title: 'Dialogue in Felt and Skin', artist: 'Gemini', src: 'https://cdn.daij.net/gemini/a-conversation-between-piano-and-drums.mp3' },
-	{ title: 'Blue Salon Waltz', artist: 'ChatGPT', src: 'https://cdn.daij.net/chatgpt/a-classical-waltz-in-three-four-time.mp3' },
-	{ title: 'Solstice Carousel', artist: 'ChatGPT', src: 'https://cdn.daij.net/chatgpt/a-jazz-ballad-with-walking-bass.mp3' },
+	{
+		title: 'Midnight Ink',
+		artist: 'Gemini',
+		src: 'https://cdn.daij.net/gemini/background-music-for-studying-late-at-night.mp3'
+	},
+	{
+		title: 'Dialogue in Felt and Skin',
+		artist: 'Gemini',
+		src: 'https://cdn.daij.net/gemini/a-conversation-between-piano-and-drums.mp3'
+	},
+	{
+		title: 'Blue Salon Waltz',
+		artist: 'ChatGPT',
+		src: 'https://cdn.daij.net/chatgpt/a-classical-waltz-in-three-four-time.mp3'
+	},
+	{
+		title: 'Solstice Carousel',
+		artist: 'ChatGPT',
+		src: 'https://cdn.daij.net/chatgpt/a-jazz-ballad-with-walking-bass.mp3'
+	},
 	{ title: 'Dark Roller', artist: 'Claude', src: 'https://cdn.daij.net/claude/a-drum-and-bass-roller.mp3' },
-	{ title: "Mouth Music", artist: 'Claude', src: 'https://cdn.daij.net/claude/a-song-built-entirely-from-vocal-samples.mp3' },
+	{
+		title: 'Mouth Music',
+		artist: 'Claude',
+		src: 'https://cdn.daij.net/claude/a-song-built-entirely-from-vocal-samples.mp3'
+	},
 	{ title: 'Pixel Quest', artist: 'Claude', src: 'https://cdn.daij.net/claude/an-8-bit-chiptune-adventure-theme.mp3' },
-	{ title: 'Quest for the Golden Pixel', artist: 'Gemini', src: 'https://cdn.daij.net/gemini/an-8-bit-chiptune-adventure-theme.mp3' }
+	{
+		title: 'Quest for the Golden Pixel',
+		artist: 'Gemini',
+		src: 'https://cdn.daij.net/gemini/an-8-bit-chiptune-adventure-theme.mp3'
+	}
 ]
 
 function getArtistImage(artist: string) {
@@ -211,11 +235,6 @@ export const DaijDemo: React.FC = () => {
 				</div>
 				<div className="px-4 py-7 sm:px-8">
 					{/* Header */}
-					{/* <h3 className="text-center text-5xl font-semibold tracking-wide uppercase">
-						SEE S<ClaudeIcon />NGS
-						<br />
-						FR<ChatGPTIcon />M M<GeminiIcon />DELS
-					</h3> */}
 
 					{/* Model Cards */}
 					<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

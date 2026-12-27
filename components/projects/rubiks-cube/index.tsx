@@ -15,12 +15,14 @@ const RubiksCube: React.FC = ({}) => {
 				October 2022 <ProjectTag isWork={false} />
 				<br />
 				<br />
-				The project below was made with a total of ZERO lines of Javascript, it&apos;s all just CSS. Every animation, hover
-				effect and button click is just a combination of some clever CSS code.
+				The project below was made with a total of ZERO lines of Javascript, it&apos;s all just CSS. Every animation,
+				hover effect and button click is just a combination of some clever CSS code.
 				<br />
 				<br />I made this because a friend told me it was not possible to do, so out of spite, I had to prove him wrong.
-				That&apos;s also why if you look very closely in the background of the real website there are a lot of {'"L"s'} in the
-				background
+				That&apos;s also why if you look very closely in the background of the real website there are a lot of {
+					'"L"s'
+				}{' '}
+				in the background
 			</ProjectDescription>
 			<LinkWrapper>
 				<Link href="https://github.com/imMatheus/css-only-rubiks-cube" Icon={GitHub} text="Repository" />

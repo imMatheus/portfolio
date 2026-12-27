@@ -1,5 +1,5 @@
 import React from 'react'
-import { Title } from './index'
+import { Title } from './Title'
 import Image, { StaticImageData } from 'next/image'
 import Tetris from './tetris.png'
 import LetterA from './letter-a.png'
@@ -38,7 +38,7 @@ const CSSBattleCard: React.FC<CSSBattleCardProps> = ({ image, rank, target, inde
 				className="relative block bg-neutral-200 px-2 pt-2 transition-transform hover:translate-x-1.5 group-odd:hover:-translate-y-1.5 group-even:hover:translate-y-1.5"
 				target="_blank"
 			>
-				<Image src={image} className="" alt="Tetris css battles" />
+				<Image src={image} sizes="(min-width: 1024px) 300px, 50vw" alt="Tetris css battles" />
 				<div className="py-3">
 					<p className="text-base font-medium text-[#6b7b8e] md:text-lg">
 						Rank <b>#{rank}</b> in the world
@@ -48,8 +48,6 @@ const CSSBattleCard: React.FC<CSSBattleCardProps> = ({ image, rank, target, inde
 		</div>
 	)
 }
-
-export default CSSBattleCard
 
 interface CSSBattlesProps {}
 
